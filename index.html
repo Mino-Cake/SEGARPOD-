@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEGARPOD — Modular Solar Cold-Pod & IoT | Tim MABA UNDIKA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px); }
+    .hero-gradient { background: radial-gradient(circle at top right, #065f46 0%, #022c22 55%, #0f172a 100%); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-40 glass border-b border-emerald-100/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#beranda" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">S</div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-emerald-950 block leading-none">SEGARPOD</span>
+          <span class="text-[10px] font-semibold text-emerald-700 tracking-wider uppercase">Tim MABA UNDIKA</span>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#produk" class="hover:text-emerald-700 transition">Produk & Alat</a>
+        <a href="#iot" class="hover:text-emerald-700 transition">Monitor IoT</a>
+        <a href="#kalkulator" class="hover:text-emerald-700 transition">Kalkulator ROI</a>
+        <a href="#kontak" class="hover:text-emerald-700 transition">Tim & Kontak</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button onclick="openQrModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 3h3v3h-3v-3zm4-3h3v3h-3v-3zm0 4h3v3h-3v-3z"/></svg>
+          QR Website
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="beranda" class="hero-gradient text-white pt-28 pb-20 lg:pt-36 lg:pb-28 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            MANIVEST Business Challenge 2027 • Koridor Pacet–Mojokerto → Surabaya Raya
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Rantai Dingin Tenaga Surya & IoT untuk <span class="text-emerald-300">Cabai Rawit & Tomat</span>
+          </h1>
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+            <strong>SEGARPOD</strong> menghadirkan layanan <em>Cooling-as-a-Service (CaaS)</em> berbasis <em>Modular Solar Cold-Pod</em> dan baterai termal PCM di titik panen Pacet–Trawas, Mojokerto untuk menekan susut panen hortikultura dari <strong>30% menjadi &lt;8%</strong> tanpa membebani petani dengan modal investasi awal.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#produk" class="px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-bold text-sm shadow-lg transition">Lihat Galeri Produk</a>
+            <a href="#iot" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition">Coba Simulasi IoT</a>
+            <a href="#kontak" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition">Hubungi Tim</a>
+          </div>
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15">
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300">&lt;8%</div>
+              <div class="text-xs text-slate-300 mt-0.5">Target Susut Panen</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300">14 Hari</div>
+              <div class="text-xs text-slate-300 mt-0.5">Umur Simpan Optimal</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300">36 Jam</div>
+              <div class="text-xs text-slate-300 mt-0.5">Cadangan Dingin PCM</div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between text-xs text-emerald-200 font-semibold">
+              <span>STATUS UNIT PERCONTOHAN • PACET, MOJOKERTO</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300">ONLINE</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-slate-900/60 rounded-2xl p-4 border border-white/10">
+                <div class="text-xs text-slate-300">Zona A • Cabai Rawit</div>
+                <div class="text-2xl font-extrabold text-white mt-1">8.2°C</div>
+                <div class="text-xs text-emerald-300 mt-1">RH 88% • Grade A (12 hari)</div>
+              </div>
+              <div class="bg-slate-900/60 rounded-2xl p-4 border border-white/10">
+                <div class="text-xs text-slate-300">Zona B • Tomat Segar</div>
+                <div class="text-2xl font-extrabold text-white mt-1">10.5°C</div>
+                <div class="text-xs text-emerald-300 mt-1">RH 87% • Grade A (10 hari)</div>
+              </div>
+            </div>
+            <div class="bg-slate-900/60 rounded-2xl p-4 border border-white/10 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-slate-300">Daya Panel Surya & Baterai Termal PCM</div>
+                <div class="text-sm font-bold text-white mt-0.5">94% Terisi • Filter Etilen KMnO₄ Aktif</div>
+              </div>
+              <span class="text-emerald-400 font-extrabold text-lg">✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI PRODUK & SPESIFIKASI ALAT -->
+  <section id="produk" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Ekosistem Perangkat Keras & Layanan</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Galeri Produk SEGARPOD</h2>
+        <p class="text-slate-600 mt-3">Dirancang khusus untuk menjawab keterbatasan fasilitas penyimpanan dingin di sentra agropolitan Pacet–Trawas dan rantai distribusi menuju pasar induk Surabaya Raya.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 mt-12">
+        <!-- Produk 1 -->
+        <article class="rounded-3xl border border-slate-200 overflow-hidden bg-slate-50 shadow-sm hover:shadow-xl transition flex flex-col">
+          <div class="h-56 bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-700 p-5 flex items-center justify-center relative">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-bold backdrop-blur-sm">Unit 01 • Cold Storage</span>
+            <!-- Ilustrasi Teknis Modular Solar Cold-Pod -->
+            <svg viewBox="0 0 320 180" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ground -->
+              <ellipse cx="160" cy="158" rx="130" ry="12" fill="#022c22" opacity="0.45"/>
+              <!-- Solar Panels on Roof -->
+              <polygon points="75,42 245,42 258,24 88,24" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2"/>
+              <line x1="120" y1="24" x2="108" y2="42" stroke="#60a5fa" stroke-width="1.5"/>
+              <line x1="165" y1="24" x2="153" y2="42" stroke="#60a5fa" stroke-width="1.5"/>
+              <line x1="210" y1="24" x2="198" y2="42" stroke="#60a5fa" stroke-width="1.5"/>
+              <line x1="82" y1="33" x2="251" y2="33" stroke="#60a5fa" stroke-width="1.5"/>
+              <!-- Container Body -->
+              <rect x="60" y="45" width="200" height="105" rx="8" fill="#f8fafc" stroke="#0f766e" stroke-width="3"/>
+              <!-- Emerald Accent Band -->
+              <rect x="60" y="45" width="200" height="22" rx="6" fill="#047857"/>
+              <text x="74" y="60" fill="#ffffff" font-size="10" font-weight="800" font-family="sans-serif">SEGARPOD SOLAR-10FT</text>
+              <!-- Insulated Door -->
+              <rect x="75" y="75" width="65" height="68" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+              <rect x="128" y="102" width="5" height="16" rx="2" fill="#047857"/>
+              <!-- PCM Thermal Battery Module -->
+              <rect x="155" y="78" width="90" height="32" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+              <text x="163" y="92" fill="#065f46" font-size="8.5" font-weight="700" font-family="sans-serif">PCM THERMAL UNIT</text>
+              <text x="163" y="103" fill="#047857" font-size="7.5" font-family="sans-serif">Cadangan Dingin 36 Jam</text>
+              <!-- IoT Box -->
+              <rect x="155" y="118" width="90" height="24" rx="5" fill="#0f172a"/>
+              <circle cx="166" cy="130" r="3.5" fill="#34d399"/>
+              <text x="175" y="133" fill="#e2e8f0" font-size="8" font-weight="700" font-family="sans-serif">8.2°C | LoRa IoT</text>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="text-lg font-extrabold text-slate-900">Modular Solar Cold-Pod (10-ft)</h3>
+            <p class="text-sm text-slate-600 mt-2 flex-1">Unit pendingin modular berinsulasi poliuretan 10 cm berkapasitas <strong>2 ton</strong> dengan panel surya atap dan <em>Thermal Battery (PCM)</em>. Ditempatkan langsung di tingkat Gapoktan Pacet untuk <em>precooling</em> cepat (&lt;4 jam pascapetik).</p>
+            <ul class="mt-4 pt-4 border-t border-slate-200 text-xs text-slate-700 space-y-1.5 font-medium">
+              <li>• Hemat listrik PLN hingga 70% dengan tenaga surya</li>
+              <li>• Tetap dingin 24–36 jam saat mendung/listrik padam</li>
+              <li>• Sewa <em>Pay-per-Kg</em> (Rp350–Rp500/kg/hari)</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Produk 2 -->
+        <article class="rounded-3xl border border-slate-200 overflow-hidden bg-slate-50 shadow-sm hover:shadow-xl transition flex flex-col">
+          <div class="h-56 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 p-5 flex items-center justify-center relative">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-bold backdrop-blur-sm">Unit 02 • Dual-Zone & IoT</span>
+            <!-- Ilustrasi Interior Dual-Zone & Sensor -->
+            <svg viewBox="0 0 320 180" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+              <!-- Room Frame -->
+              <rect x="25" y="22" width="270" height="136" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+              <!-- Divider -->
+              <line x1="160" y1="22" x2="160" y2="158" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/>
+              <!-- Zone A: Cabai Rawit -->
+              <rect x="36" y="34" width="112" height="22" rx="4" fill="#dc2626" opacity="0.9"/>
+              <text x="45" y="49" fill="#ffffff" font-size="8.5" font-weight="800" font-family="sans-serif">ZONA A: CABAI 8°C</text>
+              <!-- Crates Zone A -->
+              <rect x="42" y="68" width="100" height="24" rx="4" fill="#334155" stroke="#94a3b8"/>
+              <circle cx="62" cy="80" r="4" fill="#ef4444"/><circle cx="76" cy="80" r="4" fill="#f97316"/><circle cx="90" cy="80" r="4" fill="#ef4444"/><circle cx="104" cy="80" r="4" fill="#dc2626"/><circle cx="118" cy="80" r="4" fill="#f97316"/>
+              <rect x="42" y="102" width="100" height="24" rx="4" fill="#334155" stroke="#94a3b8"/>
+              <circle cx="62" cy="114" r="4" fill="#dc2626"/><circle cx="76" cy="114" r="4" fill="#ef4444"/><circle cx="90" cy="114" r="4" fill="#f97316"/><circle cx="104" cy="114" r="4" fill="#ef4444"/><circle cx="118" cy="114" r="4" fill="#dc2626"/>
+              <!-- Zone B: Tomat -->
+              <rect x="172" y="34" width="112" height="22" rx="4" fill="#ea580c" opacity="0.9"/>
+              <text x="181" y="49" fill="#ffffff" font-size="8.5" font-weight="800" font-family="sans-serif">ZONA B: TOMAT 10°C</text>
+              <!-- Crates Zone B -->
+              <rect x="178" y="68" width="100" height="24" rx="4" fill="#334155" stroke="#94a3b8"/>
+              <circle cx="198" cy="80" r="6" fill="#ef4444"/><circle cx="218" cy="80" r="6" fill="#f87171"/><circle cx="238" cy="80" r="6" fill="#ef4444"/><circle cx="258" cy="80" r="6" fill="#dc2626"/>
+              <rect x="178" y="102" width="100" height="24" rx="4" fill="#334155" stroke="#94a3b8"/>
+              <circle cx="198" cy="114" r="6" fill="#dc2626"/><circle cx="218" cy="114" r="6" fill="#ef4444"/><circle cx="238" cy="114" r="6" fill="#f87171"/><circle cx="258" cy="114" r="6" fill="#ef4444"/>
+              <!-- Sensor Badge -->
+              <rect x="92" y="135" width="136" height="17" rx="8" fill="#059669"/>
+              <text x="103" y="146" fill="#ffffff" font-size="7.5" font-weight="800" font-family="sans-serif">SHT31 + ETILEN + KMnO₄</text>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="text-lg font-extrabold text-slate-900">Sistem Dual-Zone & Sensor IoT</h3>
+            <p class="text-sm text-slate-600 mt-2 flex-1">Memisahkan rak <strong>Cabai Rawit (7–10°C)</strong> dan <strong>Tomat (10–12°C)</strong> pada kelembapan 85–90%. Dilengkapi mikrokontroler ESP32/LoRaWAN, sensor gas etilen, dan filter KMnO₄ otomatis untuk mencegah pematangan dini.</p>
+            <ul class="mt-4 pt-4 border-t border-slate-200 text-xs text-slate-700 space-y-1.5 font-medium">
+              <li>• Skor <em>Dynamic Shelf-Life Grading</em> (FEFO)</li>
+              <li>• Notifikasi dini saat gas etilen meningkat</li>
+              <li>• Otomatis tawarkan stok Grade B ke UMKM sambal/saus</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Produk 3 -->
+        <article class="rounded-3xl border border-slate-200 overflow-hidden bg-slate-50 shadow-sm hover:shadow-xl transition flex flex-col">
+          <div class="h-56 bg-gradient-to-br from-amber-600 via-orange-600 to-rose-700 p-5 flex items-center justify-center relative">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-bold backdrop-blur-sm">Unit 03 • Distribusi Last-Mile</span>
+            <!-- Ilustrasi Smart Insulated Crate -->
+            <svg viewBox="0 0 320 180" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+              <!-- Crate Shadow -->
+              <ellipse cx="160" cy="156" rx="115" ry="10" fill="#450a0a" opacity="0.35"/>
+              <!-- Crate Base -->
+              <path d="M62,72 L258,72 L245,146 L75,146 Z" fill="#065f46" stroke="#ecfdf5" stroke-width="2.5"/>
+              <!-- Crate Rim -->
+              <rect x="54" y="60" width="212" height="16" rx="5" fill="#047857" stroke="#d1fae5" stroke-width="2"/>
+              <!-- Fresh Produce Pile -->
+              <circle cx="105" cy="56" r="14" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+              <circle cx="132" cy="52" r="15" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+              <circle cx="160" cy="55" r="14" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+              <ellipse cx="195" cy="54" rx="12" ry="6" transform="rotate(-18 195 54)" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/>
+              <ellipse cx="215" cy="56" rx="11" ry="5.5" transform="rotate(15 215 56)" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+              <ellipse cx="180" cy="57" rx="10" ry="5" transform="rotate(-8 180 57)" fill="#dc2626"/>
+              <!-- Ventilation & PCM Ice Gel -->
+              <rect x="92" y="90" width="90" height="36" rx="5" fill="#ecfdf5"/>
+              <text x="102" y="106" fill="#065f46" font-size="9" font-weight="800" font-family="sans-serif">SMART CRATE</text>
+              <text x="102" y="118" fill="#047857" font-size="7.5" font-weight="600" font-family="sans-serif">Insulasi + Ice-Gel PCM</text>
+              <!-- QR NFC Tag -->
+              <rect x="194" y="88" width="40" height="40" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+              <rect x="200" y="94" width="10" height="10" fill="#0f172a"/>
+              <rect x="218" y="94" width="10" height="10" fill="#0f172a"/>
+              <rect x="200" y="112" width="10" height="10" fill="#0f172a"/>
+              <rect x="216" y="110" width="6" height="6" fill="#0f172a"/>
+              <rect x="223" y="117" width="5" height="5" fill="#0f172a"/>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="text-lg font-extrabold text-slate-900">Smart Insulated Crate (QR/NFC)</h3>
+            <p class="text-sm text-slate-600 mt-2 flex-1">Keranjang distribusi berinsulasi dengan <em>ice-gel PCM</em> dan tag QR/NFC. Mengubah mobil pikap biasa milik pengepul menjadi armada rantai dingin berbiaya rendah untuk jalur Pacet → Sidoarjo → Surabaya.</p>
+            <ul class="mt-4 pt-4 border-t border-slate-200 text-xs text-slate-700 space-y-1.5 font-medium">
+              <li>• Menahan suhu sejuk sepanjang pengiriman 6–12 jam</li>
+              <li>• Melindungi tomat dari memar/guncangan di perjalanan</li>
+              <li>• Bukti riwayat suhu transparan untuk ritel & HORECA</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE IOT SIMULATOR -->
+  <section id="iot" class="py-20 bg-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Simulasi Sistem Berbasis Data</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Dashboard Monitoring IoT SEGARPOD</h2>
+          <p class="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">Pilih skenario lapangan di bawah untuk melihat bagaimana algoritma FEFO, cadangan termal PCM, dan filter etilen KMnO₄ bekerja otomatis.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setScenario('normal')" id="btn-normal" class="scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition">1. Mode Normal</button>
+          <button onclick="setScenario('blackout')" id="btn-blackout" class="scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">2. Listrik Padam (PCM)</button>
+          <button onclick="setScenario('ethylene')" id="btn-ethylene" class="scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">3. Lonjakan Etilen</button>
+          <button onclick="setScenario('harvest')" id="btn-harvest" class="scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">4. Panen Raya (Flash B2B)</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-4 mt-10">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+          <div class="text-xs text-slate-400 font-semibold">Suhu Zona Cabai Rawit</div>
+          <div id="val-chili-temp" class="text-3xl font-extrabold text-emerald-400 mt-2">8.2°C</div>
+          <div class="text-xs text-slate-300 mt-1">Optimal: 7–10°C • RH 88%</div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+          <div class="text-xs text-slate-400 font-semibold">Suhu Zona Tomat</div>
+          <div id="val-tomato-temp" class="text-3xl font-extrabold text-emerald-400 mt-2">10.5°C</div>
+          <div class="text-xs text-slate-300 mt-1">Optimal: 10–12°C • RH 87%</div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+          <div class="text-xs text-slate-400 font-semibold">Kadar Gas Etilen (C₂H₄)</div>
+          <div id="val-ethylene" class="text-3xl font-extrabold text-emerald-400 mt-2">0.4 ppm</div>
+          <div id="val-kmno4" class="text-xs text-slate-300 mt-1">Filter KMnO₄: Standby</div>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+          <div class="text-xs text-slate-400 font-semibold">Sumber Daya & PCM</div>
+          <div id="val-power" class="text-2xl font-extrabold text-sky-400 mt-2">Solar 94%</div>
+          <div id="val-backup" class="text-xs text-slate-300 mt-1">Cadangan PCM: 36 Jam</div>
+        </div>
+      </div>
+
+      <div id="iot-alert" class="mt-6 rounded-2xl p-5 bg-emerald-950/70 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div id="alert-title" class="font-bold text-emerald-300 text-sm">STATUS NORMAL — GRADE A SIAP KIRIM SURABAYA</div>
+          <p id="alert-desc" class="text-slate-200 text-sm mt-1">Cabai Rawit (estimasi segar 12 hari) dan Tomat (10 hari) berada pada zona suhu ideal. Prioritas pengiriman dialokasikan untuk pasar induk & HORECA Surabaya.</p>
+        </div>
+        <span id="alert-badge" class="shrink-0 px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">FEFO: GRADE A</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- KALKULATOR ROI PENGEPUL / GAPOKTAN -->
+  <section id="kalkulator" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Analisis Kelayakan Finansial Pelanggan</span>
+          <h2 class="text-3xl font-extrabold text-slate-900">Kalkulator Penghematan SEGARPOD</h2>
+          <p class="text-slate-600 text-sm leading-relaxed">Hitung langsung nilai rupiah yang berhasil diselamatkan pengepul/Gapoktan Pacet saat menggunakan layanan <em>Cooling-as-a-Service</em> dibanding penyimpanan suhu ruang konvensional (susut rata-rata 30% vs. 8% di SEGARPOD).</p>
+
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5 mt-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-2">Pilih Komoditas</label>
+              <select id="calc-commodity" onchange="updateROI()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="chili">Cabai Rawit (Harga acuan Rp45.000/kg)</option>
+                <option value="tomato">Tomat Segar (Harga acuan Rp14.000/kg)</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+                <label>Volume Panen / Simpan</label>
+                <span id="lbl-vol" class="text-emerald-700">1.000 kg</span>
+              </div>
+              <input id="calc-vol" type="range" min="200" max="5000" step="100" value="1000" oninput="updateROI()" class="w-full accent-emerald-700"/>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+                <label>Durasi Simpan di Cold-Pod</label>
+                <span id="lbl-days" class="text-emerald-700">5 Hari</span>
+              </div>
+              <input id="calc-days" type="range" min="1" max="14" step="1" value="5" oninput="updateROI()" class="w-full accent-emerald-700"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-3xl p-6 border border-rose-200 shadow-sm">
+            <div class="text-xs font-bold text-rose-600 uppercase">Tanpa SEGARPOD (Susut ~30%)</div>
+            <div id="res-loss-old" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Rp13.500.000</div>
+            <p class="text-xs text-slate-500 mt-1">Estimasi kerugian akibat barang layu, keriput, dan busuk.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-emerald-200 shadow-sm">
+            <div class="text-xs font-bold text-emerald-700 uppercase">Biaya Sewa CaaS SEGARPOD</div>
+            <div id="res-fee" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Rp2.000.000</div>
+            <p class="text-xs text-slate-500 mt-1">Tarif fleksibel Rp400/kg/hari (tanpa beli mesin).</p>
+          </div>
+          <div class="sm:col-span-2 bg-emerald-900 text-white rounded-3xl p-7 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Keuntungan Bersih yang Diselamatkan</div>
+              <div id="res-net-save" class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">Rp7.900.000</div>
+              <p class="text-xs text-emerald-100/80 mt-1">Setelah dikurangi susut minimal (8%) dan biaya sewa SEGARPOD.</p>
+            </div>
+            <div class="bg-white/10 rounded-2xl px-4 py-3 text-center shrink-0">
+              <div class="text-[11px] text-emerald-200 font-semibold">Efisiensi Nilai</div>
+              <div id="res-roi-pct" class="text-2xl font-extrabold text-emerald-300">+395%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIM MABA UNDIKA & KONTAK -->
+  <section id="kontak" class="py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Tim Pengembang • Universitas Dinamika (UNDIKA)</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Tim MABA UNDIKA & Kontak Resmi</h2>
+        <p class="text-slate-600 mt-2 text-sm">Tertarik bermitra dengan SEGARPOD untuk pilot project Gapoktan Pacet–Mojokerto atau diskusi bisnis? Hubungi langsung anggota tim kami via WhatsApp.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-12">
+        <!-- Anggota 1 -->
+        <div class="rounded-3xl border border-slate-200 p-6 bg-slate-50 hover:border-emerald-400 transition text-center flex flex-col items-center">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-700 text-white flex items-center justify-center font-extrabold text-xl shadow-md">CH</div>
+          <span class="mt-4 px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">KETUA TIM</span>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-2">CHOIRUNNISA</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Strategi Bisnis & Kemitraan Gapoktan</p>
+          <div class="mt-4 text-sm font-bold text-slate-800">0857-4307-0749</div>
+          <a href="https://wa.me/6285743070749?text=Halo%20Choirunnisa%20Tim%20MABA%20UNDIKA%2C%20saya%20ingin%20bertanya%20tentang%20SEGARPOD" target="_blank" rel="noopener" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition inline-flex items-center justify-center gap-2">
+            Chat WhatsApp
+          </a>
+        </div>
+
+        <!-- Anggota 2 -->
+        <div class="rounded-3xl border border-slate-200 p-6 bg-slate-50 hover:border-emerald-400 transition text-center flex flex-col items-center">
+          <div class="w-16 h-16 rounded-2xl bg-teal-700 text-white flex items-center justify-center font-extrabold text-xl shadow-md">EF</div>
+          <span class="mt-4 px-3 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-bold">ANGGOTA TIM</span>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-2">ERA FAZIRA</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Operasional Rantai Dingin & Finansial</p>
+          <div class="mt-4 text-sm font-bold text-slate-800">+62 813-3603-1755</div>
+          <a href="https://wa.me/6281336031755?text=Halo%20Era%20Fazira%20Tim%20MABA%20UNDIKA%2C%20saya%20ingin%20bertanya%20tentang%20SEGARPOD" target="_blank" rel="noopener" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition inline-flex items-center justify-center gap-2">
+            Chat WhatsApp
+          </a>
+        </div>
+
+        <!-- Anggota 3 -->
+        <div class="rounded-3xl border border-slate-200 p-6 bg-slate-50 hover:border-emerald-400 transition text-center flex flex-col items-center">
+          <div class="w-16 h-16 rounded-2xl bg-slate-800 text-white flex items-center justify-center font-extrabold text-xl shadow-md">LA</div>
+          <span class="mt-4 px-3 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[11px] font-bold">ANGGOTA TIM</span>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-2">LUSIANA APRILLIAYANTI</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Inovasi Produk, IoT & Pemasaran</p>
+          <div class="mt-4 text-sm font-bold text-slate-800">+62 857-0471-0897</div>
+          <a href="https://wa.me/6285704710897?text=Halo%20Lusiana%20Tim%20MABA%20UNDIKA%2C%20saya%20ingin%20bertanya%20tentang%20SEGARPOD" target="_blank" rel="noopener" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition inline-flex items-center justify-center gap-2">
+            Chat WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 py-8 text-center text-xs">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>© 2026–2027 <strong class="text-white">SEGARPOD</strong> • Tim MABA UNDIKA • MANIVEST Business Challenge 2027</div>
+      <button onclick="openQrModal()" class="text-emerald-400 hover:text-emerald-300 font-semibold underline">Buat & Unduh QR Code Website ini</button>
+    </div>
+  </footer>
+
+  <!-- MODAL QR CODE GENERATOR SIAP SCAN -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">QR Code Website SEGARPOD</h3>
+          <p class="text-xs text-slate-500">Otomatis mendeteksi URL live atau masukkan link hosting Anda</p>
+        </div>
+        <button onclick="closeQrModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Link Website Aktif (HTTPS)</label>
+        <div class="flex gap-2">
+          <input id="qr-url-input" type="url" placeholder="https://segarpod-undika.netlify.app" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600"/>
+          <button onclick="renderQR()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Buat QR</button>
+        </div>
+        <p id="qr-warning" class="text-[11px] text-amber-700 mt-1.5 hidden">Catatan: Anda sedang membuka file lokal. Upload ZIP ini ke Netlify Drop / Tiiny.host terlebih dahulu, lalu tempel link HTTPS-nya di sini agar QR bisa di-scan dari HP juri.</p>
+      </div>
+      <div class="flex flex-col items-center justify-center bg-slate-50 border border-slate-200 rounded-2xl p-5">
+        <div id="qrcode-box" class="bg-white p-3 rounded-xl shadow-sm"></div>
+        <span id="qr-caption" class="text-[11px] text-slate-500 mt-2 break-all text-center"></span>
+      </div>
+      <button onclick="downloadQR()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+        Unduh Gambar QR Code (PNG Siap Cetak)
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // SIMULATOR IOT
+    const scenarios = {
+      normal: {
+        chili: '8.2°C', tomato: '10.5°C', eth: '0.4 ppm', kmno4: 'Filter KMnO₄: Standby',
+        power: 'Solar 94%', backup: 'Cadangan PCM: 36 Jam',
+        title: 'STATUS NORMAL — GRADE A SIAP KIRIM SURABAYA',
+        desc: 'Cabai Rawit (estimasi segar 12 hari) dan Tomat (10 hari) berada pada zona suhu ideal. Prioritas pengiriman dialokasikan untuk pasar induk & HORECA Surabaya.',
+        badge: 'FEFO: GRADE A',
+        boxClass: 'bg-emerald-950/70 border-emerald-500/40',
+        titleClass: 'text-emerald-300',
+        badgeClass: 'bg-emerald-500/20 text-emerald-300'
+      },
+      blackout: {
+        chili: '8.6°C', tomato: '10.9°C', eth: '0.5 ppm', kmno4: 'Filter KMnO₄: Hemat Daya',
+        power: 'PCM Aktif', backup: 'Sisa Termal: 31 Jam',
+        title: 'LISTRIK PLN PADAM — THERMAL BATTERY PCM MENGAMBIL ALIH',
+        desc: 'Kompresor mati otomatis, namun pelat Phase Change Material (PCM) menjaga suhu ruang tetap stabil di bawah 11°C selama 24–36 jam tanpa perlu genset solar.',
+        badge: 'MODE BACKUP PCM',
+        boxClass: 'bg-sky-950/70 border-sky-500/40',
+        titleClass: 'text-sky-300',
+        badgeClass: 'bg-sky-500/20 text-sky-300'
+      },
+      ethylene: {
+        chili: '8.4°C', tomato: '11.2°C', eth: '2.8 ppm ⚠', kmno4: 'Filter KMnO₄: AKTIF PENUH',
+        power: 'Solar 88%', backup: 'Cadangan PCM: 34 Jam',
+        title: 'PERINGATAN DINI — LONJAKAN GAS ETILEN TERDETEKSI DI ZONA TOMAT',
+        desc: 'Sensor mendeteksi pematangan cepat pada 2 peti tomat. Blower sirkulasi otomatis mengaktifkan penyerap etilen KMnO₄ dan menandai peti tersebut sebagai prioritas kirim lokal.',
+        badge: 'AUTO-SCRUBBER ON',
+        boxClass: 'bg-amber-950/70 border-amber-500/50',
+        titleClass: 'text-amber-300',
+        badgeClass: 'bg-amber-500/20 text-amber-300'
+      },
+      harvest: {
+        chili: '8.0°C', tomato: '10.4°C', eth: '1.1 ppm', kmno4: 'Filter KMnO₄: Aktif',
+        power: 'Solar 91%', backup: 'Kapasitas Terisi: 95%',
+        title: 'PANEN RAYA — SISTEM FLASH B2B ZERO-WASTE DIAKTIFKAN',
+        desc: '180 kg Cabai & Tomat memasuki sisa umur simpan 3 hari (Grade B). Sistem otomatis mengirim penawaran diskon B2B ke mitra UMKM sambal & katering Mojokerto–Sidoarjo.',
+        badge: 'FLASH B2B: GRADE B',
+        boxClass: 'bg-rose-950/70 border-rose-500/50',
+        titleClass: 'text-rose-300',
+        badgeClass: 'bg-rose-500/20 text-rose-300'
+      }
+    };
+
+    function setScenario(key) {
+      const s = scenarios[key];
+      document.getElementById('val-chili-temp').textContent = s.chili;
+      document.getElementById('val-tomato-temp').textContent = s.tomato;
+      document.getElementById('val-ethylene').textContent = s.eth;
+      document.getElementById('val-kmno4').textContent = s.kmno4;
+      document.getElementById('val-power').textContent = s.power;
+      document.getElementById('val-backup').textContent = s.backup;
+      document.getElementById('alert-title').textContent = s.title;
+      document.getElementById('alert-desc').textContent = s.desc;
+      document.getElementById('alert-badge').textContent = s.badge;
+
+      const box = document.getElementById('iot-alert');
+      box.className = 'mt-6 rounded-2xl p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ' + s.boxClass;
+      document.getElementById('alert-title').className = 'font-bold text-sm ' + s.titleClass;
+      document.getElementById('alert-badge').className = 'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold ' + s.badgeClass;
+
+      document.querySelectorAll('.scenario-btn').forEach(btn => {
+        btn.className = 'scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition';
+      });
+      document.getElementById('btn-' + key).className = 'scenario-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition';
+    }
+
+    // KALKULATOR ROI
+    function rupiah(n) {
+      return 'Rp' + Math.round(n).toLocaleString('id-ID');
+    }
+    function updateROI() {
+      const type = document.getElementById('calc-commodity').value;
+      const vol = parseInt(document.getElementById('calc-vol').value, 10);
+      const days = parseInt(document.getElementById('calc-days').value, 10);
+      const price = type === 'chili' ? 45000 : 14000;
+      const feePerKgDay = type === 'chili' ? 400 : 250;
+
+      document.getElementById('lbl-vol').textContent = vol.toLocaleString('id-ID') + ' kg';
+      document.getElementById('lbl-days').textContent = days + ' Hari';
+
+      const grossVal = vol * price;
+      const oldLoss = grossVal * 0.30;
+      const newLoss = grossVal * 0.08;
+      const fee = vol * days * feePerKgDay;
+      const savedGross = oldLoss - newLoss;
+      const netSave = savedGross - fee;
+      const roiPct = fee > 0 ? Math.round((netSave / fee) * 100) : 0;
+
+      document.getElementById('res-loss-old').textContent = rupiah(oldLoss);
+      document.getElementById('res-fee').textContent = rupiah(fee);
+      document.getElementById('res-net-save').textContent = netSave >= 0 ? rupiah(netSave) : '-' + rupiah(Math.abs(netSave));
+      document.getElementById('res-roi-pct').textContent = (roiPct >= 0 ? '+' : '') + roiPct + '%';
+    }
+    updateROI();
+
+    // MODAL QR CODE
+    let qrInstance = null;
+    function openQrModal() {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const input = document.getElementById('qr-url-input');
+      const warning = document.getElementById('qr-warning');
+      const currentUrl = window.location.href;
+      if (currentUrl.startsWith('http://') || currentUrl.startsWith('https://')) {
+        input.value = currentUrl.split('#')[0];
+        warning.classList.add('hidden');
+      } else {
+        input.value = 'https://segarpod-undika.netlify.app';
+        warning.classList.remove('hidden');
+      }
+      renderQR();
+    }
+    function closeQrModal() {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function renderQR() {
+      const url = document.getElementById('qr-url-input').value.trim();
+      const box = document.getElementById('qrcode-box');
+      const caption = document.getElementById('qr-caption');
+      box.innerHTML = '';
+      if (!url) return;
+      qrInstance = new QRCode(box, {
+        text: url,
+        width: 220,
+        height: 220,
+        colorDark: '#022c22',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+      caption.textContent = url;
+    }
+    function downloadQR() {
+      const box = document.getElementById('qrcode-box');
+      const canvas = box.querySelector('canvas');
+      const img = box.querySelector('img');
+      const link = document.createElement('a');
+      link.download = 'QR_Website_SEGARPOD_MABA_UNDIKA.png';
+      if (canvas) {
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } else if (img) {
+        link.href = img.src;
+        link.click();
+      }
+    }
+  </script>
+</body>
+</html>
